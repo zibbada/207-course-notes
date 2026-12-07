@@ -9,31 +9,21 @@ interface Chargeable {
 
 abstract class Vehicle {
   # make : String
-  # model : String
-  # speed : int
-  + getMake() : String
-  + getModel() : String
-  + getSpeed() : int
-  + {abstract} accelerate() : void
+  + {abstract} maxSpeed() : int
 }
 
 class Car {
-  - numberOfDoors : int
-  + getNumberOfDoors() : int
-  + accelerate() : void
+  + maxSpeed() : int
 }
 
 class ElectricCar {
   - batteryLevel : int
-  + getBatteryLevel() : int
+  + maxSpeed() : int
   + charge() : void
 }
 
-' Generalization (extends)
-Vehicle <|-- Car
-Car     <|-- ElectricCar
-
-' Realization (implements)
+Vehicle    <|-- Car
+Car        <|-- ElectricCar
 Chargeable <|.. ElectricCar
 
 @enduml
